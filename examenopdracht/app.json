@@ -27,6 +27,8 @@
     },
     "plugins": [
       "expo-router",
+      "expo-image-picker",
+      "expo-location",
       [
         "expo-splash-screen",
         {
@@ -38,7 +40,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-mail-composer"
     ],
     "experiments": {
       "typedRoutes": true,
