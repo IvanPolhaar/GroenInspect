@@ -1,7 +1,7 @@
 import * as MailComposer from 'expo-mail-composer';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useAuth } from '@/components/auth/auth-context';
@@ -59,7 +59,7 @@ export default function MeldingDetailScreen() {
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top','left','right']}>
-      <Stack.Screen options={{ title: 'Details melding' }} />
+      <Stack.Screen options={{ title: 'Details melding', headerBackTitle: 'Terug' }} />
       {!melding ? (
         <View style={styles.center}><Text style={{ color: Colors[scheme].icon }}>Melding niet gevonden.</Text></View>
       ) : (
@@ -68,6 +68,14 @@ export default function MeldingDetailScreen() {
           {melding.photoUri ? (
             <Image source={{ uri: melding.photoUri }} style={styles.photo} resizeMode="cover" />
           ) : null}
+          <View style={{ gap: 6 }}>
+            <Text style={[styles.label, { color: Colors[scheme].text }]}>Type</Text>
+            <Text style={{ color: Colors[scheme].icon }}>{melding.type}</Text>
+          </View>
+          <View style={{ gap: 6 }}>
+            <Text style={[styles.label, { color: Colors[scheme].text }]}>Categorie</Text>
+            <Text style={{ color: Colors[scheme].icon }}>{capitalize(melding.category)}</Text>
+          </View>
           <View style={{ gap: 6 }}>
             <Text style={[styles.label, { color: Colors[scheme].text }]}>Omschrijving</Text>
             <Text style={{ color: Colors[scheme].icon }}>{melding.description}</Text>
@@ -79,7 +87,7 @@ export default function MeldingDetailScreen() {
           {melding.location ? (
             <View style={{ gap: 6 }}>
               <Text style={[styles.label, { color: Colors[scheme].text }]}>Locatie</Text>
-              <Text style={{ color: Colors[scheme].icon }}>{melding.location.latitude.toFixed(6)}, {melding.location.longitude.toFixed(6)}</Text>
+              <Text style={{ color: Colors[scheme].icon }}>{melding.address || `${melding.location.latitude.toFixed(4)}, ${melding.location.longitude.toFixed(4)}`}</Text>
               <Pressable onPress={() => openMaps(melding.location!.latitude, melding.location!.longitude)}>
                 <Text style={{ color: tint, fontWeight: '600' }}>Open in Maps</Text>
               </Pressable>
@@ -132,8 +140,7 @@ function capitalize(s: string) { return s.charAt(0).toUpperCase() + s.slice(1); 
 
 function openMaps(lat: number, lng: number) {
   const url = `https://maps.google.com/?q=${lat},${lng}`;
-  // Linking imported lazily to avoid extra import at top
-  import('react-native').then(({ Linking }) => Linking.openURL(url));
+  Linking.openURL(url);
 }
 
 const styles = StyleSheet.create({

@@ -5,25 +5,45 @@
 
 import { Platform } from 'react-native';
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#10b981'; // Emerald green
+const tintColorDark = '#34d399'; // Lighter emerald
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#1f2937',
+    background: '#f9fafb',
+    backgroundSecondary: '#ffffff',
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    tintSecondary: '#059669',
+    icon: '#6b7280',
+    tabIconDefault: '#9ca3af',
     tabIconSelected: tintColorLight,
+    border: '#e5e7eb',
+    error: '#ef4444',
+    warning: '#f59e0b',
+    success: '#10b981',
+    card: '#ffffff',
+    shadow: '#000000',
+    gradient1: '#10b981',
+    gradient2: '#059669',
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#f9fafb',
+    background: '#111827',
+    backgroundSecondary: '#1f2937',
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    tintSecondary: '#10b981',
+    icon: '#9ca3af',
+    tabIconDefault: '#6b7280',
     tabIconSelected: tintColorDark,
+    border: '#374151',
+    error: '#f87171',
+    warning: '#fbbf24',
+    success: '#34d399',
+    card: '#1f2937',
+    shadow: '#000000',
+    gradient1: '#34d399',
+    gradient2: '#10b981',
   },
 };
 
