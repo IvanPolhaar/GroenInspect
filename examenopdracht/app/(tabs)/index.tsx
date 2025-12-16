@@ -1,13 +1,18 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useAuth } from '@/components/auth/auth-context';
 import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
+import { Colors } from '@/constants/theme';
+import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Link } from 'expo-router';
 
 export default function HomeScreen() {
+  const { user, signOut } = useAuth();
+  const scheme = useColorScheme() ?? 'light';
   return (
     <ParallaxScrollView
       headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
@@ -21,6 +26,12 @@ export default function HomeScreen() {
         <ThemedText type="title">Welcome!</ThemedText>
         <HelloWave />
       </ThemedView>
+      <View style={styles.authRow}>
+        <ThemedText>Ingelogd als: {user?.name}</ThemedText>
+        <Pressable onPress={signOut} style={({ pressed }) => [styles.logoutBtn, { opacity: pressed ? 0.85 : 1, borderColor: Colors[scheme].tint }]}>
+          <Text style={{ color: Colors[scheme].tint, fontWeight: '700' }}>Log uit</Text>
+        </Pressable>
+      </View>
       <ThemedView style={styles.stepContainer}>
         <ThemedText type="subtitle">Step 1: Try it</ThemedText>
         <ThemedText>
@@ -84,10 +95,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 8,
   },
+  authRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   stepContainer: {
     gap: 8,
     marginBottom: 8,
   },
+  logoutBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, borderWidth: 1 },
   reactLogo: {
     height: 178,
     width: 290,

@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuth } from '@/components/auth/auth-context';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Melding, deleteMelding, getMeldingById } from '@/lib/meldingen';
@@ -12,13 +13,14 @@ export default function MeldingDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const scheme = useColorScheme() ?? 'light';
   const tint = Colors[scheme].tint;
+  const { user } = useAuth();
   const [melding, setMelding] = useState<Melding | undefined>();
 
   const load = useCallback(async () => {
-    if (!id) return;
-    const m = await getMeldingById(String(id));
+    if (!id || !user) return;
+    const m = await getMeldingById(user.id, String(id));
     setMelding(m);
-  }, [id]);
+  }, [id, user]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -49,9 +51,9 @@ export default function MeldingDetailScreen() {
     if (!melding) return;
     Alert.alert('Verwijderen', 'Weet je zeker dat je deze melding wilt verwijderen?', [
       { text: 'Annuleer', style: 'cancel' },
-      { text: 'Verwijder', style: 'destructive', onPress: async () => { await deleteMelding(melding.id); router.back(); } },
+      { text: 'Verwijder', style: 'destructive', onPress: async () => { if (!user) return; await deleteMelding(user.id, melding.id); router.back(); } },
     ]);
-  }, [melding]);
+  }, [melding, user]);
 
   // Removed chooser flow; using Expo Mail Composer.
 

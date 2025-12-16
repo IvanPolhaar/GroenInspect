@@ -4,10 +4,10 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuth } from '@/components/auth/auth-context';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { MeldingCategory, MeldingType, persistImageToDocuments, saveMelding } from '@/lib/meldingen';
-import { useAuth } from '@/components/auth/AuthProvider';
 
 const TYPES: MeldingType[] = ['Onderhoud', 'Schade', 'Overig'];
 const CATEGORIES: MeldingCategory[] = ['bomen', 'plantsoenen', 'straatgroen', 'bermen'];
@@ -110,7 +110,8 @@ export default function ReportScreen() {
     if (!canSubmit) return;
     setBusy(true);
     try {
-      await saveMelding({ type, category, description: description.trim(), photoUri, location: loc, userId: user?.id });
+      if (!user) throw new Error('Niet ingelogd');
+      await saveMelding(user.id, { type, category, description: description.trim(), photoUri, location: loc });
       Alert.alert('Melding opgeslagen', 'De melding is lokaal opgeslagen (offline beschikbaar).');
       // reset form
       setType('Onderhoud');
@@ -122,7 +123,7 @@ export default function ReportScreen() {
     } finally {
       setBusy(false);
     }
-  }, [canSubmit, type, category, description, photoUri, loc, user?.id]);
+  }, [canSubmit, type, category, description, photoUri, loc, user]);
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['top','right','left']}>

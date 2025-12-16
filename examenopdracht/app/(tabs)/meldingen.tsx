@@ -4,6 +4,7 @@ import React, { useCallback, useState } from 'react';
 import { Alert, FlatList, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useAuth } from '@/components/auth/auth-context';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { Melding, deleteMelding, listMeldingen } from '@/lib/meldingen';
@@ -11,18 +12,20 @@ import { Melding, deleteMelding, listMeldingen } from '@/lib/meldingen';
 export default function MeldingenScreen() {
   const scheme = useColorScheme() ?? 'light';
   const tint = Colors[scheme].tint;
+  const { user } = useAuth();
   const [items, setItems] = useState<Melding[]>([]);
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const data = await listMeldingen();
+      if (!user) { setItems([]); return; }
+      const data = await listMeldingen(user.id);
       setItems(data);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [user]);
 
   useFocusEffect(
     useCallback(() => {
@@ -36,12 +39,13 @@ export default function MeldingenScreen() {
       {
         text: 'Verwijder', style: 'destructive',
         onPress: async () => {
-          await deleteMelding(id);
+          if (!user) return;
+          await deleteMelding(user.id, id);
           await load();
         }
       }
     ]);
-  }, [load]);
+  }, [load, user]);
 
   const onEmail = useCallback(async (melding: Melding) => {
     const available = await MailComposer.isAvailableAsync();

@@ -12,13 +12,12 @@ export type Melding = {
   photoUri?: string;
   location?: { latitude: number; longitude: number; accuracy?: number };
   createdAt: string; // ISO
-  userId?: string;
 };
 
-const STORAGE_KEY = 'meldingen';
+const keyForUser = (userId: string) => `meldingen:${userId}`;
 
-export async function listMeldingen(): Promise<Melding[]> {
-  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+export async function listMeldingen(userId: string): Promise<Melding[]> {
+  const raw = await AsyncStorage.getItem(keyForUser(userId));
   if (!raw) return [];
   try {
     const parsed = JSON.parse(raw) as Melding[];
@@ -28,31 +27,31 @@ export async function listMeldingen(): Promise<Melding[]> {
   }
 }
 
-export async function saveMelding(data: Omit<Melding, 'id' | 'createdAt'>): Promise<Melding> {
+export async function saveMelding(userId: string, data: Omit<Melding, 'id' | 'createdAt'>): Promise<Melding> {
   const melding: Melding = {
     ...data,
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     createdAt: new Date().toISOString(),
   };
-  const list = await listMeldingen();
+  const list = await listMeldingen(userId);
   list.unshift(melding);
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  await AsyncStorage.setItem(keyForUser(userId), JSON.stringify(list));
   return melding;
 }
 
-export async function clearMeldingen(): Promise<void> {
-  await AsyncStorage.removeItem(STORAGE_KEY);
+export async function clearMeldingen(userId: string): Promise<void> {
+  await AsyncStorage.removeItem(keyForUser(userId));
 }
 
-export async function getMeldingById(id: string): Promise<Melding | undefined> {
-  const list = await listMeldingen();
+export async function getMeldingById(userId: string, id: string): Promise<Melding | undefined> {
+  const list = await listMeldingen(userId);
   return list.find((m) => m.id === id);
 }
 
-export async function deleteMelding(id: string): Promise<void> {
-  const list = await listMeldingen();
+export async function deleteMelding(userId: string, id: string): Promise<void> {
+  const list = await listMeldingen(userId);
   const filtered = list.filter((m) => m.id !== id);
-  await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(filtered));
+  await AsyncStorage.setItem(keyForUser(userId), JSON.stringify(filtered));
 }
 
 export async function persistImageToDocuments(sourceUri: string): Promise<string> {
