@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
@@ -48,6 +49,14 @@ export default function RegisterScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]} edges={['top', 'left', 'right']}>
       <KeyboardAvoidingView behavior={Platform.select({ ios: 'padding', android: undefined })} style={styles.content}>
+        {/* Back Button */}
+        <Pressable 
+          onPress={() => router.back()} 
+          style={styles.backButton}
+        >
+          <Ionicons name="arrow-back" size={24} color={colors.text} />
+        </Pressable>
+
         {/* Header with gradient background */}
         <View style={styles.headerSection}>
           <View style={styles.logoContainer}>
@@ -146,9 +155,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     justifyContent: 'center',
   },
+  backButton: {
+    position: 'absolute',
+    top: 16,
+    left: 24,
+    zIndex: 10,
+    padding: 8,
+  },
   headerSection: {
     alignItems: 'center',
     marginBottom: 40,
+    marginTop: -40,
   },
   logoContainer: {
     width: 120,
@@ -158,8 +175,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logo: {
-    width: '100%',
-    height: '100%',
+    width: 300,
+    height: 300
   },
   iconContainer: {
     width: 80,

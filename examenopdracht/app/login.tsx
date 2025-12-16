@@ -137,6 +137,7 @@ const styles = StyleSheet.create({
   headerSection: {
     alignItems: 'center',
     marginBottom: 40,
+    marginTop: -80,
   },
   logoContainer: {
     width: 120,
@@ -146,8 +147,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   logo: {
-    width: '100%',
-    height: '100%',
+    width: 300,
+    height: 300,
   },
   iconContainer: {
     width: 80,

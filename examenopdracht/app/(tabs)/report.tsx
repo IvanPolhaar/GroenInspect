@@ -60,47 +60,54 @@ export default function ReportScreen() {
   }, []);
 
   const onTakePhoto = useCallback(async () => {
-    try {
-      const { status } = await ImagePicker.requestCameraPermissionsAsync();
-      if (status !== 'granted') {
-        // Try library fallback if no camera permission
-        const lib = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.Images,
-          quality: 0.7,
-        });
-        if (!lib.canceled) {
-          const asset = lib.assets[0];
-          const persisted = await persistImageToDocuments(asset.uri);
-          setPhotoUri(persisted);
-        } else {
-          Alert.alert('Camera', 'Camera-toegang geweigerd. Kies een foto uit je galerij.');
-        }
-        return;        
-      }
-      const result = await ImagePicker.launchCameraAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: false,
-        quality: 0.7,
-      });
-      if (result.canceled) return;
-      const asset = result.assets[0];
-      const persisted = await persistImageToDocuments(asset.uri);
-      setPhotoUri(persisted);
-    } catch (e) {
-      try {
-        const lib = await ImagePicker.launchImageLibraryAsync({
-          mediaTypes: ImagePicker.MediaTypeOptions.Images,
-          quality: 0.7,
-        });
-        if (!lib.canceled) {
-          const asset = lib.assets[0];
-          const persisted = await persistImageToDocuments(asset.uri);
-          setPhotoUri(persisted);
-          return;
-        }
-      } catch {}
-      Alert.alert('Foto', 'Kon foto niet maken. Probeer een foto uit je galerij te kiezen.');
-    }
+    Alert.alert(
+      'Foto toevoegen',
+      'Kies hoe je een foto wilt toevoegen',
+      [
+        {
+          text: 'Camera',
+          onPress: async () => {
+            try {
+              const { status } = await ImagePicker.requestCameraPermissionsAsync();
+              if (status !== 'granted') {
+                Alert.alert('Camera', 'Camera-toegang geweigerd.');
+                return;
+              }
+              const result = await ImagePicker.launchCameraAsync({
+                mediaTypes: ImagePicker.MediaTypeOptions.Images,
+                allowsEditing: false,
+                quality: 0.7,
+              });
+              if (result.canceled) return;
+              const asset = result.assets[0];
+              const persisted = await persistImageToDocuments(asset.uri);
+              setPhotoUri(persisted);
+            } catch (e) {
+              Alert.alert('Foto', 'Kon foto niet maken.');
+            }
+          },
+        },
+        {
+          text: 'Galerij',
+          onPress: async () => {
+            try {
+              const result = await ImagePicker.launchImageLibraryAsync({
+                mediaTypes: ImagePicker.MediaTypeOptions.Images,
+                allowsEditing: false,
+                quality: 0.7,
+              });
+              if (result.canceled) return;
+              const asset = result.assets[0];
+              const persisted = await persistImageToDocuments(asset.uri);
+              setPhotoUri(persisted);
+            } catch (e) {
+              Alert.alert('Foto', 'Kon foto niet kiezen.');
+            }
+          },
+        },
+        { text: 'Annuleer', style: 'cancel' },
+      ]
+    );
   }, []);
 
   const canSubmit = useMemo(() => {
@@ -113,7 +120,7 @@ export default function ReportScreen() {
     try {
       if (!user) throw new Error('Niet ingelogd');
       await saveMelding(user.id, { type, category, description: description.trim(), photoUri, location: loc });
-      Alert.alert('Melding opgeslagen', 'De melding is lokaal opgeslagen (offline beschikbaar).');
+      Alert.alert('Melding opgeslagen');
       // reset form
       setType('Onderhoud');
       setCategory('bomen');

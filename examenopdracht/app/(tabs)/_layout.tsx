@@ -32,14 +32,14 @@ export default function TabLayout() {
       <Tabs.Screen
         name="meldingen"
         options={{
-          title: 'Meldingen',
+          title: 'Overzicht Meldingen',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="tray.full.fill" color={color} />,
         }}
       />
       <Tabs.Screen
         name="report"
         options={{
-          title: 'Melding',
+          title: 'Melding Maken',
           tabBarIcon: ({ color }) => <IconSymbol size={28} name="square.and.pencil" color={color} />,
           // Use the Drawer header; hide Tabs header
           headerShown: false,

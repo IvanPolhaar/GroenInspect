@@ -1,11 +1,12 @@
-import { LinearGradient } from 'expo-linear-gradient';
-import { Link } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-
 import { useAuth } from '@/components/auth/auth-context';
 import { Colors } from '@/constants/theme';
 import { useColorScheme } from '@/hooks/use-color-scheme';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Link } from 'expo-router';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import Feather from '@expo/vector-icons/Feather';
+import Entypo from '@expo/vector-icons/Entypo';
 
 export default function HomeScreen() {
   const { user, signOut } = useAuth();
@@ -74,7 +75,7 @@ export default function HomeScreen() {
           
           <View style={[styles.infoCard, { backgroundColor: colors.card }, styles.shadow]}>
             <View style={[styles.infoIcon, { backgroundColor: colors.success + '20' }]}>
-              <Text style={[styles.infoIconText, { color: colors.success }]}>G</Text>
+              <Text style={[styles.infoIconText, { color: colors.success }]}><Image  style={styles.icon} source={require('@/assets/images/Hmmm.png')} ></Image></Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.infoTitle, { color: colors.text }]}>Groenmelding App</Text>
@@ -86,7 +87,7 @@ export default function HomeScreen() {
 
           <View style={[styles.infoCard, { backgroundColor: colors.card }, styles.shadow]}>
             <View style={[styles.infoIcon, { backgroundColor: colors.tint + '20' }]}>
-              <Text style={[styles.infoIconText, { color: colors.tint }]}>⌖</Text>
+              <Text style={[styles.infoIconText, { color: colors.tint }]}><Entypo name="location" size={24} color={colors.tint} /></Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.infoTitle, { color: colors.text }]}>Locatiegebaseerd</Text>
@@ -98,7 +99,7 @@ export default function HomeScreen() {
 
           <View style={[styles.infoCard, { backgroundColor: colors.card }, styles.shadow]}>
             <View style={[styles.infoIcon, { backgroundColor: colors.warning + '20' }]}>
-              <Text style={[styles.infoIconText, { color: colors.warning }]}>○</Text>
+              <Text style={[styles.infoIconText, { color: colors.warning }]}><Feather name="wifi-off" size={24} color={colors.warning} /></Text>
             </View>
             <View style={{ flex: 1 }}>
               <Text style={[styles.infoTitle, { color: colors.text }]}>Offline beschikbaar</Text>
@@ -261,6 +262,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   infoIconText: {
     fontSize: 24,
     fontWeight: '300',
@@ -281,4 +283,9 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3,
   },
+
+  icon: {
+    width: 32,
+    height: 32,
+  }
 });
