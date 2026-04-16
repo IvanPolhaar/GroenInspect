@@ -45,6 +45,13 @@ export default function TabLayout() {
           headerShown: false,
         }}
       />
+      <Tabs.Screen
+        name="67"
+        options={{
+          title: '67',
+          tabBarIcon: ({ color }) => <IconSymbol size={28} name="star.fill" color={color} />, // Example icon
+        }}
+      />
     </Tabs>
   );
 }
